@@ -11,11 +11,30 @@ public class GameManager : MonoBehaviour
     public Cannon cannon;
 
     public GameObject gameOverOverlay;
-    //public Button restartGameButton;
+    public GameObject inventoryOverlay;
+
+    private bool isGamePaused = false;
+    public Button buttonToAutoSelect;
 
     private void Awake()
     {
         instance = this;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isGamePaused == true)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
+        }
+
     }
 
 
@@ -46,6 +65,38 @@ public class GameManager : MonoBehaviour
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
 
         SceneManager.LoadScene(currentSceneIndex);
+    }
+
+    void PauseGame()
+    {
+        isGamePaused = true;
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        inventoryOverlay.SetActive(true);
+
+        fpsController.enabled = false;
+        cannon.enabled = false;
+
+        buttonToAutoSelect.Select();
+
+        Time.timeScale = 0;
+    }
+
+    public void ResumeGame()
+    {
+        isGamePaused = false;
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        inventoryOverlay.SetActive(false);
+
+        fpsController.enabled = true;
+        cannon.enabled = true;
+
+        Time.timeScale = 1;
     }
 
     

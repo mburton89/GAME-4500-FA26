@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using System;
 
 public class FPSController : MonoBehaviour
 {
     public float moveSpeed = 5.0f;
     public float mouseSensitivity = 2.0f;
     public float jumpForce = 5.0f;
+    float originalMoveSpeed;
     public Transform playerCamera;
     public GameObject bazooka;
     public GameObject cannon;
@@ -25,6 +27,8 @@ public class FPSController : MonoBehaviour
 
         characterController = GetComponent<CharacterController>();
         
+        originalMoveSpeed = moveSpeed;
+
     }
 
     private void Update()
@@ -79,5 +83,18 @@ public class FPSController : MonoBehaviour
         zookaText.SetText(" ");
     }
 
+    public void ActivateSpeedBoost(float duration)
+    {
+        StartCoroutine(SpeedBoostCoroutine(duration));
+    }
 
+    private IEnumerator SpeedBoostCoroutine(float duration)
+    {
+        //Increase Speed
+        moveSpeed = originalMoveSpeed * 2;
+        //Wait for duration
+        yield return new WaitForSeconds(duration);
+        //Set speed back to original speed
+        moveSpeed = originalMoveSpeed;
+    }
 }

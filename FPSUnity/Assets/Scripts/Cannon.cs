@@ -9,9 +9,10 @@ public class Cannon : MonoBehaviour
     public Transform projectileSpawnPoint;
     public GameObject projectilePrefab;
     public AudioSource shootSound;
-    int ammo;
+    public int ammo;
     bool hasAmmo = true;
     public TextMeshProUGUI ammoText;
+    public AmmoReload ammoReloadScript;
 
 
 
@@ -37,6 +38,8 @@ public class Cannon : MonoBehaviour
             }
         }
 
+        
+
     }
 
     void Shoot()
@@ -59,5 +62,13 @@ public class Cannon : MonoBehaviour
         Destroy(newProjectile, 5);
 
 
+    }
+
+    public void HandleAmmoPickup()
+    {
+        print("Help");
+        ammo = ammo + 10;
+        ammoText.SetText("Ammo: " + ammo);
+        //ammoReloadScript.pickedUpAmmo = false;
     }
 }
