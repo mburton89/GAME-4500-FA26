@@ -33,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.67, y: 1, z: 2.87174}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1145103081073215612}
@@ -132,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79543688367c9a4486785dcbea26e41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zombie
-  moveSpeed: 2.5
+  moveSpeed: 0.5
   maxHealth: 5
   zombieGuts: {fileID: 1499757284832879171, guid: 9dd85e0e8ffe31248817badcee281e36, type: 3}
   takeDamageSound: {fileID: 6719955558306718241}
@@ -146,7 +146,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1730293866418411272}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -183,7 +183,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -600,7 +600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5641201442359723172, guid: b4998a2c802da6a46a3fd8cac23dcdbf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.98
+      value: -0.875
       objectReference: {fileID: 0}
     - target: {fileID: 5641201442359723172, guid: b4998a2c802da6a46a3fd8cac23dcdbf, type: 3}
       propertyPath: m_LocalPosition.z

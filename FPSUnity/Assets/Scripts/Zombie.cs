@@ -27,7 +27,7 @@ public class Zombie : MonoBehaviour
     {
         currentHealth = maxHealth;
 
-        target = FindObjectOfType<FPSController>().transform;
+        target = FindObjectOfType<Cannon>().transform;
 
         agent = GetComponent<NavMeshAgent>();
 
@@ -63,7 +63,7 @@ public class Zombie : MonoBehaviour
         // Calculate direction toward player
         Vector3 direction = target.position - transform.position;
 
-        // Rotate toward player (ignore vertical rotation)
+        // Ignore vertical direction
         direction.y = 0;
 
         if (direction != Vector3.zero)
@@ -71,8 +71,18 @@ public class Zombie : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(direction);
         }
 
-        // Move toward player
-        transform.position = Vector3.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+        // Move toward player while preserving Y position
+        Vector3 targetPosition = new Vector3(
+            target.position.x,
+            transform.position.y,
+            target.position.z
+        );
+
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            targetPosition,
+            moveSpeed * Time.deltaTime
+        );
     }
 
     public void TakeDamage(float damageToTake)
