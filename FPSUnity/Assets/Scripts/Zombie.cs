@@ -20,6 +20,8 @@ public class Zombie : MonoBehaviour
 
     public GameObject healthBarCanvas;
 
+    public bool isARZombie;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,7 +29,10 @@ public class Zombie : MonoBehaviour
 
         target = FindObjectOfType<FPSController>().transform;
 
-        agent = GetComponent<NavMeshAgent>();
+        if (!isARZombie)
+        {
+            agent = GetComponent<NavMeshAgent>();
+        }
 
         agent.speed = moveSpeed;
 
@@ -37,12 +42,34 @@ public class Zombie : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ChasePlayer();
+        if (isARZombie)
+        {
+            ChasePlayerViaTransform();
+        }
+        else
+        {
+            ChasePlayerViaNavMesh();
+        }
     }
 
-    void ChasePlayer()
+    void ChasePlayerViaNavMesh()
     {
         agent.destination = target.position;
+    }
+    
+    void ChasePlayerViaTransform()
+    {
+        //Step1: Calculate direction toward player
+        Vector3 direction = target.position - transform.position;
+
+        //Step2: Rotate toward target
+        transform.rotation = Quaternion.LookRotation(direction);
+
+        //Step3: Find target position
+        Vector3 targetPosition = new Vector3(target.position.x, transform.position.y, target. position.z);
+
+        //Step4: Actually Move toward target
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
     }
 
     public void TakeDamage(float damageToTake)
@@ -57,7 +84,12 @@ public class Zombie : MonoBehaviour
         if (currentHealth <= 0)
         {
             Instantiate(zombieGuts, transform.position, transform.rotation, null);
-            ZombieSpawner.Instance.CountCurrentZombies();
+
+            if(!isARZombie)
+            {
+                ZombieSpawner.Instance.CountCurrentZombies();
+            }
+
             Destroy(gameObject);
         }
     }
