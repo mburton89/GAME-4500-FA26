@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -20,12 +21,22 @@ public class Zombie : MonoBehaviour
 
     public GameObject healthBarCanvas;
 
+    public bool isARZombie;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentHealth = maxHealth;
 
         target = FindObjectOfType<FPSController>().transform;
+
+        if (!isARZombie)
+        {
+
+            agent = GetComponent<NavMeshAgent>();
+
+        }
 
         agent = GetComponent<NavMeshAgent>();
 
@@ -37,13 +48,46 @@ public class Zombie : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ChasePlayer();
+       
+        if (isARZombie)
+        {
+            ChasePlayerViaTransform();
+
+        }
+        else
+        {
+
+            ChasePlayerViaNavMesh();
+
+
+        }
     }
 
-    void ChasePlayer()
+    void ChasePlayerViaNavMesh()
     {
         agent.destination = target.position;
     }
+
+    void ChasePlayerViaTransform()
+    {
+        //Step 1: Calculate directions toward player
+        Vector3 direction = target.position - transform.position;
+      
+        //Step 2
+        transform.rotation = Quaternion.LookRotation(direction);
+
+        //Step 3
+
+        Vector3 targetPosition = new Vector3(target.position.x, transform.position.z);
+
+        //Step 4
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+
+
+
+    }
+
+
 
     public void TakeDamage(float damageToTake)
     { 
@@ -59,6 +103,20 @@ public class Zombie : MonoBehaviour
             Instantiate(zombieGuts, transform.position, transform.rotation, null);
             ZombieSpawner.Instance.CountCurrentZombies();
             Destroy(gameObject);
+
+
+
+            if (!isARZombie)
+            {
+
+                ZombieSpawner.Instance.CountCurrentZombies();
+
+
+            }
+
+            Destroy(gameObject);
+
+
         }
     }
 }
