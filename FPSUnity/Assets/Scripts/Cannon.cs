@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class Cannon : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class Cannon : MonoBehaviour
     public int currentAmmo;
     public TextMeshProUGUI ammoText;
 
+    public GameObject dirtMoundPrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +28,36 @@ public class Cannon : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && currentAmmo > 0)
         {
             Shoot();
+        }
+        else if (Input.GetMouseButtonDown(1) && ARMiniGameManager.instance.dirtMoundsToSpawn > 0)
+        {
+            PlaceDirtMound();
+        }
+    }
+
+    void PlaceDirtMound()
+    {
+        // Raycast forward from the camera
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+
+        RaycastHit hit;
+
+        // Check if ray hits something
+        if (Physics.Raycast(ray, out hit, 100f))
+        {
+            // Spawn dirt mound at hit location
+            GameObject newDirtMound = Instantiate(dirtMoundPrefab, hit.point, Quaternion.identity);
+
+            ARMiniGameManager.instance.dirtMounds.Add(newDirtMound.transform);
+
+            // Decrease remaining mounds
+            ARMiniGameManager.instance.dirtMoundsToSpawn--;
+
+            // Start game when all mounds are placed
+            if (ARMiniGameManager.instance.dirtMoundsToSpawn <= 0)
+            {
+                ARMiniGameManager.instance.StartGame();
+            }
         }
     }
 

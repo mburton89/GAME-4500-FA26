@@ -20,6 +20,8 @@ public class Zombie : MonoBehaviour
 
     public GameObject healthBarCanvas;
 
+    public bool isARZombie;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,12 +39,40 @@ public class Zombie : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ChasePlayer();
+        if (isARZombie)
+        {
+            SimpleChasePlayer();
+        }
+        else
+        { 
+            ChasePlayerViaNavMesh();
+        }
     }
 
-    void ChasePlayer()
+    void ChasePlayerViaNavMesh()
     {
         agent.destination = target.position;
+    }
+
+    /// <summary>
+    /// Moves the zombie toward the player using Transform instead of NavMesh.
+    /// Used for AR gameplay where NavMesh isn't available.
+    /// </summary>
+    void SimpleChasePlayer()
+    {
+        // Calculate direction toward player
+        Vector3 direction = target.position - transform.position;
+
+        // Rotate toward player (ignore vertical rotation)
+        direction.y = 0;
+
+        if (direction != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        // Move toward player
+        transform.position = Vector3.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
     }
 
     public void TakeDamage(float damageToTake)
@@ -57,7 +87,10 @@ public class Zombie : MonoBehaviour
         if (currentHealth <= 0)
         {
             Instantiate(zombieGuts, transform.position, transform.rotation, null);
-            ZombieSpawner.Instance.CountCurrentZombies();
+            if (!isARZombie)
+            { 
+                ZombieSpawner.Instance.CountCurrentZombies();
+            }
             Destroy(gameObject);
         }
     }
