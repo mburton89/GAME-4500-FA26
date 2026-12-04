@@ -21,6 +21,8 @@ public class ARTapToPlaceObject : MonoBehaviour
     {
         UpdatePlacementPose();
         UpdatePlacementIndicator();
+
+        // (TODO) if user taps screen, place an object
     }
 
     void UpdatePlacementPose()
