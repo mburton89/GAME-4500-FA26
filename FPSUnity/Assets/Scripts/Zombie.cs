@@ -20,14 +20,21 @@ public class Zombie : MonoBehaviour
 
     public GameObject healthBarCanvas;
 
+    public bool isARZombie;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentHealth = maxHealth;
 
-        target = FindObjectOfType<FPSController>().transform;
+        target = FindObjectOfType<Cannon>().transform;
 
-        agent = GetComponent<NavMeshAgent>();
+        
+        if (!isARZombie)
+        {
+            agent = GetComponent<NavMeshAgent>(); 
+            agent.speed = moveSpeed;
+        }
 
         agent.speed = moveSpeed;
 
@@ -37,12 +44,38 @@ public class Zombie : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ChasePlayer();
+        
+        if (isARZombie)
+        {
+            ChasePlayerViaTransform();
+        }
+        else
+        {
+            ChasePlayerViaNavmesh();
+        }
+
     }
 
-    void ChasePlayer()
+    void ChasePlayerViaNavmesh()
     {
         agent.destination = target.position;
+    }
+
+    void ChasePlayerViaTransform()
+    {
+        //Step 1: Calculate direction toward player
+        Vector3 direction = target.position - transform.position;
+
+        //Step 2: Rotate toward target
+        transform.rotation = Quaternion.LookRotation(direction);
+
+        //Step 3: Find Target Position
+        Vector3 targetPosition = new Vector3(target.position.x, transform.position.y, target.position.z);
+
+        //Step 4: Actualy move toward target
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+
+
     }
 
     public void TakeDamage(float damageToTake)
@@ -57,8 +90,13 @@ public class Zombie : MonoBehaviour
         if (currentHealth <= 0)
         {
             Instantiate(zombieGuts, transform.position, transform.rotation, null);
-            ZombieSpawner.Instance.CountCurrentZombies();
+
+            if (!isARZombie)
+            {
+                ZombieSpawner.Instance.CountCurrentZombies();
+            }
             Destroy(gameObject);
         }
+
     }
 }

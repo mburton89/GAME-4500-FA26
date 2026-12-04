@@ -13,6 +13,8 @@ public class Cannon : MonoBehaviour
     public int currentAmmo;
     public TextMeshProUGUI ammoText;
 
+    public GameObject dirtMoundPrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +27,10 @@ public class Cannon : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && currentAmmo > 0)
         {
             Shoot();
+        }
+        if (Input.GetMouseButtonDown(1))
+        {
+            PlaceDirtMound();
         }
     }
 
@@ -48,6 +54,32 @@ public class Cannon : MonoBehaviour
         currentAmmo--;
 
         UpdateAmmoUI();
+    }
+
+    void PlaceDirtMound()
+    {
+        //Step 1: Send Ray Forward From Camera
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+
+        //Step 2: Get Data From Raycast + Check Collision
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, 100f))
+        {
+            //Step 3: Spawn Dirt Mound In "Hit" Location
+            GameObject newDirtMound = Instantiate(dirtMoundPrefab, hit.point, Quaternion.identity, hit.transform);
+
+            //Step 4: Add New Dirt Mound To ARGameManager List
+            ARGameManager.instance.activeDirtMounds.Add(newDirtMound.transform);
+            ARGameManager.instance.numberOfDirtMoundsToSpawn--;
+
+            //Step 5: Start Game If No More Mounds To Spawn
+            if (ARGameManager.instance.numberOfDirtMoundsToSpawn <= 0)
+            {
+                ARGameManager.instance.StartGame();
+            }
+        }
+
     }
 
     public void UpdateAmmoUI()
