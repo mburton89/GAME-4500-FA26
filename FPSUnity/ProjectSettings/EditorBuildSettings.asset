@@ -15,4 +15,5 @@ EditorBuildSettings:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: b0a353d150b2f664ba611c95a97b1c57, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 6f652b666bfcc74439071b3b87c4a465, type: 2}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 3dc5755d2009b9845a6bd593ea217a0a, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 59633e101561d1c48a439562c9f419f5, type: 2}
   m_UseUCBPForAssetBundles: 0
